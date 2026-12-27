@@ -5,6 +5,7 @@ Django integration for the [PDFGate API](https://pdfgate.com/api), built on the 
 [![CI](https://github.com/pdfgate/django-pdfgate/actions/workflows/ci.yml/badge.svg)](https://github.com/pdfgate/django-pdfgate/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/django-pdfgate.svg)](https://pypi.org/project/django-pdfgate/)
 [![License](https://img.shields.io/pypi/l/django-pdfgate.svg)](LICENSE)
+[![Published on Django Packages](https://img.shields.io/badge/Published%20on-Django%20Packages-0c3c26)](https://djangopackages.org/packages/p/django-pdfgate/)
 
 PDFGate lets you generate, process and sign PDFs from your Django project:
 
