@@ -5,6 +5,18 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-27
+
+### Added
+
+- Branding: the client has `create_branding()`, `list_brandings()`, `get_branding()`, `update_branding()` and `delete_branding()`, and an envelope takes `branding_id` or `no_branding` (Python SDK 1.5).
+- Email subject and message: an envelope and an envelope recipient take `request_subject` and `request_note` for the signature request email.
+- Viewers: an envelope takes `viewers`, people who do not sign and receive the signed documents by email.
+
+### Changed
+
+- Requires `pdfgate` 1.5.0 or later.
+
 ## [1.0.0] - 2026-12-27
 
 ### Added

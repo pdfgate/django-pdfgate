@@ -13,6 +13,20 @@ def test_client_is_built_from_the_api_key_setting():
     assert client.domain == "https://api-sandbox.pdfgate.com"
 
 
+def test_client_has_the_branding_methods():
+    client = get_client()
+
+    for method in (
+        "create_branding",
+        "list_brandings",
+        "get_branding",
+        "update_branding",
+        "delete_branding",
+    ):
+        assert callable(getattr(client, method))
+        assert callable(getattr(client, f"{method}_async"))
+
+
 def test_client_is_reused():
     assert get_client() is get_client()
 
