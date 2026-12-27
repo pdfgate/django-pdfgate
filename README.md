@@ -128,6 +128,58 @@ envelope = client.create_envelope(
 client.send_envelope(SendEnvelopeParams(envelope_id=envelope["id"]))
 ```
 
+### Set the email subject and message, and add viewers
+
+The signature request email can carry your own subject and message. Set `request_subject` and `request_note` on the envelope for every recipient, or on a recipient for that recipient only. A value on a recipient overrides the envelope's value and the default subject or text.
+
+```python
+from pdfgate import (
+    CreateEnvelopeParams,
+    EnvelopeDocument,
+    EnvelopeRecipient,
+    EnvelopeViewer,
+)
+
+envelope = get_client().create_envelope(
+    CreateEnvelopeParams(
+        requester_name="Acme Inc.",
+        request_subject="Please sign {{documentName}}",
+        request_note="Hi {{recipientName}},\n{{requesterName}} asks you to sign before Friday.",
+        viewers=[EnvelopeViewer(email="legal@example.com", name="Legal Team")],
+        documents=[
+            EnvelopeDocument(
+                source_document_id=document["id"],
+                name="Service Agreement",
+                recipients=[
+                    EnvelopeRecipient(email="anna@example.com", name="Anna Smith"),
+                ],
+            ),
+        ],
+    )
+)
+```
+
+The placeholders `{{documentName}}`, `{{recipientName}}` and `{{requesterName}}` are replaced with the real values when the email is sent. `viewers` are up to 10 people who do not sign. Each viewer gets an email when a document of the envelope is completed, with a link to the signed documents and their audit logs.
+
+### Branding
+
+A branding is a logo and an optional colour. An envelope with a branding shows them in its signing emails, on its signing page and in its audit log, in place of the PDFGate logo and colours.
+
+```python
+from pdfgate import CreateBrandingParams, FileParam
+
+with open("logo.png", "rb") as logo_file:
+    branding = get_client().create_branding(
+        CreateBrandingParams(
+            name="Acme Inc.",
+            logo=FileParam(name="logo.png", data=logo_file.read()),
+            primary_color="#0055d4",
+        )
+    )
+```
+
+Pass `branding_id=branding["id"]` to `CreateEnvelopeParams` to use it on an envelope. An envelope created without a `branding_id` uses the default branding of the account, and `no_branding=True` creates an envelope with no branding. The client also has `list_brandings()`, `get_branding()`, `update_branding()` and `delete_branding()`.
+
 ### Async views
 
 Every SDK method has an `_async` variant for async views.
