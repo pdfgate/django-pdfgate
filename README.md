@@ -180,6 +180,60 @@ with open("logo.png", "rb") as logo_file:
 
 Pass `branding_id=branding["id"]` to `CreateEnvelopeParams` to use it on an envelope. An envelope created without a `branding_id` uses the default branding of the account, and `no_branding=True` creates an envelope with no branding. The client also has `list_brandings()`, `get_branding()`, `update_branding()` and `delete_branding()`.
 
+### Signing templates
+
+A signing template holds one or more documents with their fillable fields and roles, and is sent for signing more than once. You create the template once from stored documents and create an envelope from it for each set of recipients.
+
+```python
+from pdfgate import (
+    CreateSigningTemplateEnvelopeParams,
+    CreateSigningTemplateParams,
+    SendEnvelopeParams,
+    SigningTemplateDocument,
+    SigningTemplateEnvelopeDocument,
+    SigningTemplateEnvelopeRecipient,
+)
+
+client = get_client()
+
+template = client.create_signing_template(
+    CreateSigningTemplateParams(
+        name="Employment contract",
+        documents=[
+            SigningTemplateDocument(source_document_id=document["id"], name="Contract"),
+        ],
+    )
+)
+
+template_document = template["documents"][0]
+
+envelope = client.create_signing_template_envelope(
+    CreateSigningTemplateEnvelopeParams(
+        signing_template_id=template["id"],
+        requester_name="Acme Inc.",
+        documents=[
+            SigningTemplateEnvelopeDocument(
+                document_id=template_document["document_id"],
+                recipients=[
+                    SigningTemplateEnvelopeRecipient(
+                        role="employee", email="anna@example.com", name="Anna Smith"
+                    ),
+                    SigningTemplateEnvelopeRecipient(
+                        role="manager", email="john@example.com", name="John Doe"
+                    ),
+                ],
+            ),
+        ],
+    )
+)
+
+client.send_envelope(SendEnvelopeParams(envelope_id=envelope["id"]))
+```
+
+The source document must be a stored document with fillable fields, and the roles of a template document come from the `role` of its fields. `create_signing_template_envelope` takes the parameters of `create_envelope`, with each document named by the `document_id` it has in the template. The request must include every document of the template, and every role needs exactly one recipient. The envelope is created and not sent, and its `template` holds the ID of the template and the version it had when the envelope was created.
+
+The client also has `list_signing_templates()`, `get_signing_template()`, `update_signing_template()` and `delete_signing_template()`.
+
 ### Async views
 
 Every SDK method has an `_async` variant for async views.

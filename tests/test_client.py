@@ -27,6 +27,21 @@ def test_client_has_the_branding_methods():
         assert callable(getattr(client, f"{method}_async"))
 
 
+def test_client_has_the_signing_template_methods():
+    client = get_client()
+
+    for method in (
+        "create_signing_template",
+        "list_signing_templates",
+        "get_signing_template",
+        "update_signing_template",
+        "delete_signing_template",
+        "create_signing_template_envelope",
+    ):
+        assert callable(getattr(client, method))
+        assert callable(getattr(client, f"{method}_async"))
+
+
 def test_client_is_reused():
     assert get_client() is get_client()
 
